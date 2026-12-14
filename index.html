@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yanpınar Tech PRO V12 – Metraj, Ön Keşif &amp; Şema Asistanı</title>
+<style>
+:root{--bg:#0b1220;--card:#121a2d;--line:#24304a;--ink:#e8edf7;--mut:#93a0ba;--acc:#fbbf24;--ok:#34d399;--in:#0b1220;--svg:#cbd5e1;--bad:#f87171;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f1f5f9;--card:#fff;--line:#d5dce8;--ink:#0f172a;--mut:#55627a;--acc:#b45309;--ok:#047857;--in:#f8fafc;--svg:#1e293b;--bad:#b91c1c;color-scheme:light}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.w{max-width:1120px;margin:0 auto;padding:16px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;padding:8px 0 16px}
+.logo{display:flex;gap:12px;align-items:center;min-width:0}
+.bolt{width:46px;height:46px;flex:0 0 auto;border-radius:12px;background:#fbbf24;display:grid;place-items:center;font-size:24px;color:#1a1200;font-weight:900}
+h1{font-size:21px;margin:0;letter-spacing:.5px}h1 b{color:var(--acc)}
+.sub{color:var(--mut);font-size:13px}
+.pill{background:linear-gradient(90deg,#f59e0b,#ec4899);color:#fff;text-decoration:none;padding:8px 16px;border-radius:99px;font-weight:600;font-size:14px;white-space:nowrap}
+nav{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px;scrollbar-width:thin}
+nav button{flex:1 0 auto;min-width:132px;background:var(--card);color:var(--mut);border:1px solid var(--line);padding:11px 12px;border-radius:10px;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+nav button.on{background:#fbbf24;color:#1a1200;border-color:#fbbf24}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:14px}
+h2{margin:0 0 4px;font-size:18px;color:var(--acc)}h3{margin:20px 0 8px;font-size:15px;color:var(--acc);border-bottom:1px solid var(--line);padding-bottom:4px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin-top:12px}
+label{display:block;font-size:12.5px;color:var(--mut);margin-bottom:4px}
+input,select{width:100%;padding:10px 11px;background:var(--in);color:var(--ink);border:1px solid var(--line);border-radius:8px;font:inherit}
+.chk{display:flex;align-items:center;gap:8px;margin-top:24px;color:var(--ink);font-size:14px;cursor:pointer}.chk input{width:auto}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin-top:14px}
+.kpi div{background:var(--in);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kpi small{color:var(--mut);display:block;font-size:12px}.kpi b{font-size:18px;color:var(--acc)}
+.row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.row b{color:var(--acc);text-align:right}
+.tbl-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:6px}
+table{width:100%;min-width:520px;border-collapse:collapse;font-size:13px}
+td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--mut);font-weight:600;background:rgba(255,255,255,0.02)}
+.sv{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--in);border:1px solid var(--line);border-radius:10px;margin-top:8px;padding:8px}
+.sv svg{display:block;min-width:650px;width:100%;height:auto}
+.btn{background:#059669;color:#fff;border:0;padding:12px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer;width:100%;margin-top:10px}
+.btn:disabled{opacity:.65;cursor:wait}
+.btn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}
+.btn-sec{background:#2563eb;color:#fff;border:0;padding:11px;border-radius:10px;font:inherit;font-weight:600;cursor:pointer;width:100%}
+.warn{background:var(--in);border:1px solid var(--bad);color:var(--bad);padding:12px;border-radius:10px;margin-top:12px;font-weight:500}
+.okbox{background:var(--in);border:1px solid var(--ok);color:var(--ok);padding:12px;border-radius:10px;margin-top:12px;font-weight:500}
+.note{color:var(--mut);font-size:12.5px;margin-top:8px}
+.badge{display:inline-block;padding:2px 7px;border-radius:6px;font-size:11.5px;font-weight:700;background:rgba(251,191,36,0.15);color:var(--acc)}
+.cta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid #fbbf24;border-radius:14px;padding:18px;margin-top:18px}
+.cta a{background:#fbbf24;color:#1a1200;padding:12px 20px;border-radius:10px;font-weight:700;text-decoration:none}
+section{display:none}section.on{display:block}
+[hidden]{display:none!important}
+
+.p_in{width:92px;padding:6px 8px;background:var(--in);color:var(--ink);border:1px solid var(--line);border-radius:6px;font:inherit;font-size:12.5px;text-align:right}
+.tot_box{background:var(--in);border:1px solid var(--acc);border-radius:12px;padding:14px;margin-top:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.tot_box b{font-size:20px;color:var(--acc)}
+
+@media (max-width:520px){
+ .w{padding:12px}
+ .card{padding:14px;border-radius:12px}
+ h1{font-size:18px}
+ h2{font-size:16px}
+ .g{grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+ .kpi{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .kpi b{font-size:16px}
+ .row{flex-direction:column;gap:4px}
+ .row b{text-align:left}
+ .chk{margin-top:8px}
+ input,select{font-size:16px;padding:10px}
+ .p_in{width:84px;font-size:14px}
+ nav button{min-width:118px;padding:10px;font-size:13.5px}
+}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+ <div class="logo"><div class="bolt">⚡</div><div><h1>YANPINAR <b>TECH</b> <span style="font-size:11px;background:#fbbf24;color:#1a1200;padding:2px 8px;border-radius:99px;vertical-align:middle">PRO V12 · METRAJ &amp; ÖN KEŞİF</span></h1><div class="sub">Elektrik, Pano &amp; Otomasyon Saha Uygulamaları</div></div></div>
+ <a class="pill" href="https://instagram.com/yanpinartech42" target="_blank" rel="noopener">@yanpinartech42</a>
+</header>
+<nav id="nav">
+ <button class="on" data-t="k">Kompanzasyon Projesi</button><button data-t="c">Kablo Kesiti</button><button data-t="m">Motor &amp; Şalt</button><button data-t="t">Trafo &amp; TMŞ</button><button data-t="p">PLC &amp; Ölçüm</button>
+</nav>
+
+<section id="s_k" class="on">
+ <div class="card"><h2>Kompanzasyon Panosu – AC-6b Katalog &amp; Malzeme Metrajı (TS EN 61439)</h2>
+ <div class="sub">AC-6b Kompanzasyon Kontaktörü Serisi katalog eşleşmesi, pano içi kablo/kanal/DIN ray/bara metrajı, 3 görünüşlü CAD çizim ve 7 sayfalık A3 PDF paketi.</div>
+ <div class="g">
+  <div><label>Aktif güç P (kW)</label><input id="k_p" type="number" value="250" min="1"></div>
+  <div><label>Mevcut cosφ</label><input id="k_c1" type="number" value="0.75" step="0.01" min="0.3" max="0.99"></div>
+  <div><label>Hedef cosφ</label><input id="k_c2" type="number" value="0.98" step="0.01" min="0.5" max="1"></div>
+  <div><label>Şebeke gerilimi (V)</label><select id="k_v"><option>400</option><option>415</option><option>380</option></select></div>
+  <div><label>Kademe dizilim tipi</label><select id="k_seq"><option value="asym">Asimetrik (1:2:2:2 – Hassas Ayar)</option><option value="eq">Eşit Kademeli (1:1:1:1)</option></select></div>
+  <div><label>Ana şalter tipi</label><select id="k_brk"><option value="mccb">Kompakt Şalter (TMŞ / MCCB)</option><option value="nh">NH Sigortalı Yük Ayırıcı</option></select></div>
+  <div><label>Trafo kısa devre Icu (kA)</label><select id="k_icu"><option value="36">36 kA (Standart)</option><option value="50">50 kA (Trafo Yakını)</option><option value="25">25 kA (Tali Pano)</option><option value="70">70 kA (Büyük Trafo)</option></select></div>
+  <div><label>CT sekonder / kablo mesafesi</label><select id="k_ctm"><option value="5">.../5 A (Mesafe &lt; 10m)</option><option value="1">.../1 A (Uzun Hat &gt; 10m)</option></select></div>
+  <div><label>Kademe kablo boyu ort. (m)</label><input id="k_wlen" type="number" value="1.5" step="0.25" min="0.5" max="10"></div>
+  <div><label class="chk"><input id="k_h" type="checkbox"> Harmonik filtreli (%7 reaktör / 440V)</label></div>
+ </div>
+
+ <details class="card" style="margin-top:14px"><summary style="cursor:pointer;color:var(--acc);font-weight:600">Aktif gücü bilmiyorum – Saha ölçüm / fatura / kurulu güçten hesapla</summary>
+  <div class="g"><div><label>Yöntem</label><select id="w_m"><option value="1">1) Pens ampermetre (anlık ölçüm)</option><option value="2">2) Elektrik faturası / sayaç</option><option value="3">3) Yük listesi (kurulu güç)</option></select></div></div>
+  <div id="w_1" class="g"><div><label>Faz-faz gerilim (V)</label><input id="w_v" type="number" value="400"></div><div><label>Ortalama faz akımı (A)</label><input id="w_i" type="number" value="300"></div><div><label>Ölçülen cosφ</label><input id="w_c" type="number" step="0.01" value="0.78"></div>
+   <div class="note" style="grid-column:1/-1">Nasıl ölçülür: Ana giriş şalterinin çıkışında L1-L2-L3 akımlarını ve L1-L2 gerilimini ölçün, ortalamayı girin. P = √3·V·I·cosφ.</div></div>
+  <div id="w_2" class="g" hidden><div><label>Aylık aktif enerji (kWh)</label><input id="w_e" type="number" value="60000"></div><div><label>Aylık endüktif reaktif (kVArh)</label><input id="w_r" type="number" value="50000"></div><div><label>Aylık çalışma saati (h)</label><input id="w_h" type="number" value="300"></div>
+   <div class="note" style="grid-column:1/-1">Endüktif oran %20’yi aşarsa reaktif ceza yazılır. Gerçek pik için sayacın talep (kW) değeri daha doğrudur.</div></div>
+  <div id="w_3" class="g" hidden><div><label>Toplam kurulu güç (kW)</label><input id="w_k" type="number" value="400"></div><div><label>Eşzamanlılık katsayısı</label><input id="w_z" type="number" step="0.05" value="0.7"></div><div><label>Yük faktörü</label><input id="w_y" type="number" step="0.05" value="0.8"></div>
+   <div class="note" style="grid-column:1/-1">Etiket güçleri toplamı × eşzamanlılık × yük faktörü.</div></div>
+  <button class="btn" id="w_b" type="button" style="margin-top:8px">Hesapla ve Yukarıya Aktar</button><div id="w_o" class="note"></div></details>
+
+ <div class="note" style="margin-top:10px;padding:10px 12px;background:var(--in);border:1px solid var(--line);border-radius:10px"><b>Nasıl kullanılır?</b> Değeri değiştirdiğiniz an tablo, şemalar, metraj ve 7 sayfalık A3 PDF çıktısı otomatik güncellenir. Güç hesabını bilmiyorsanız üstteki <i>"Aktif gücü bilmiyorum"</i> alanından pens ampermetre, fatura veya kurulu güçle hesaplayıp tek tıkla yukarı aktarabilirsiniz.</div>
+ <div id="k_out"></div>
+
+ <h3>EPLAN Tarzı 7 Sayfalık Teknik Şema &amp; Metraj Paketi (A3 PDF)</h3>
+ <div class="g">
+  <div><label>Proje adı</label><input id="pd_n" value="AG Kompanzasyon Panosu Projesi"></div>
+  <div><label>Müşteri / Tesis</label><input id="pd_c" placeholder="örn. Yılmaz Tekstil – Adana"></div>
+  <div><label>Proje No / Kod</label><input id="pd_no" value="YP-2026-KMP-01"></div>
+  <div><label>Çizen / Kontrol</label><input id="pd_d" value="Kemal Yanpınar"></div>
+ </div>
+ <button class="btn" id="pd_b" type="button" style="background:#d97706;font-size:15px">📄 7 Sayfalık Teknik Şema &amp; Metraj PDF'ini İndir (A3)</button>
+ <div class="note" id="pd_st">Sayfa 1: Kapak &amp; Teknik Şartname · Sayfa 2: Tek Hat Şeması · Sayfa 3: Çok Hatlı Güç Şeması · Sayfa 4: Kumanda &amp; Koruma Şeması · Sayfa 5: 3 Görünüşlü CAD Pano &amp; Kapak Planı · Sayfa 6: Klemens Planı &amp; Kablo Metrajı · Sayfa 7: BOM, Malzeme Miktarları &amp; Etiket Listesi.</div></div>
+</section>
+
+<section id="s_c">
+ <div class="card"><h2>Kablo Kesiti Hesabı</h2><div class="sub">Akım taşıma kapasitesi ve gerilim düşümü birlikte kontrol edilir (bakır kablo, TS HD 60364).</div>
+ <div class="g">
+  <div><label>Güç (kW)</label><input id="c_p" type="number" value="22"></div>
+  <div><label>Faz</label><select id="c_f"><option value="3">3 faz</option><option value="1">1 faz</option></select></div>
+  <div><label>Gerilim (V)</label><input id="c_v" type="number" value="400"></div>
+  <div><label>cosφ</label><input id="c_c" type="number" value="0.85" step="0.01"></div>
+  <div><label>Kablo boyu (m)</label><input id="c_l" type="number" value="50"></div>
+  <div><label>İzin verilen düşüm (%)</label><input id="c_d" type="number" value="3" step="0.5"></div>
+  <div><label>Döşeme</label><select id="c_m"><option value="1">Havada / kablo kanalı</option><option value="0.9">Toprakta / borulu</option><option value="0.8">Çok kablolu tavada</option></select></div>
+ </div><div id="c_out"></div></div>
+</section>
+
+<section id="s_m">
+ <div class="card"><h2>Motor &amp; Şalt Seçimi</h2><div class="sub">Asenkron motor için akım, kontaktör, termik/MPCB, sigorta ve kablo önerisi.</div>
+ <div class="g">
+  <div><label>Motor gücü (kW)</label><input id="m_p" type="number" value="15"></div>
+  <div><label>Gerilim (V)</label><input id="m_v" type="number" value="400"></div>
+  <div><label>cosφ</label><input id="m_c" type="number" value="0.85" step="0.01"></div>
+  <div><label>Verim η</label><input id="m_e" type="number" value="0.9" step="0.01"></div>
+  <div><label>Yol verme</label><select id="m_s"><option value="0">Direkt (DOL)</option><option value="1">Yıldız-Üçgen</option><option value="2">Yumuşak yolverici</option><option value="3">Sürücü (VFD)</option></select></div>
+ </div><div id="m_out"></div></div>
+</section>
+
+<section id="s_p">
+ <div class="card"><h2>PLC Analog (4-20 mA) Ölçekleme</h2><div class="sub">Basınç, seviye ve sıcaklık sensörünün PLC karşılığı.</div>
+ <div class="g">
+  <div><label>Sensör alt değer (4 mA)</label><input id="p_lo" type="number" value="0"></div>
+  <div><label>Sensör üst değer (20 mA)</label><input id="p_hi" type="number" value="10"></div>
+  <div><label>Ölçülen akım (mA)</label><input id="p_ma" type="number" value="12" step="0.1"></div>
+  <div><label>PLC / modül markası</label><select id="p_b"></select></div><div><label>Özel maksimum (marka: Özel)</label><input id="p_cm" type="number" value="16383"></div><div><label>veya PLC ham değeri</label><input id="p_raw" type="number" value="" placeholder="örn. 13824"></div>
+ </div><div id="p_out"></div>
+ <h3>Pano &amp; Saha IP Koruma Sınıfı Rehberi</h3>
+ <div class="row"><span><b>IP20</b> Kapalı temiz pano içi</span><span class="sub">Parmak temasına korumalı, suya korumasız</span></div>
+ <div class="row"><span><b>IP54</b> Standart atölye panosu</span><span class="sub">Toz korumalı, sıçrayan suya dayanıklı</span></div>
+ <div class="row"><span><b>IP65</b> Dış ortam, yıkama hattı, sera</span><span class="sub">Tam toz geçirmez, tazyikli suya dayanıklı</span></div></div>
+</section>
+
+<section id="s_t">
+ <div class="card"><h2>Trafo &amp; TMŞ (Termik Manyetik Şalter) Seçimi</h2><div class="sub">Trafo gücünden akımlar, kısa devre, sekonder şalter, OG sigorta, kablo/bara ve kompanzasyon önerisi.</div>
+ <div class="g">
+  <div><label>Trafo gücü (kVA)</label><select id="t_s"><option>100</option><option>160</option><option>250</option><option>400</option><option>500</option><option selected>630</option><option>800</option><option>1000</option><option>1250</option><option>1600</option><option>2000</option><option>2500</option></select></div>
+  <div><label>OG gerilimi (kV)</label><select id="t_u"><option>34.5</option><option>33</option><option>15.8</option><option>10.5</option><option>6.3</option></select></div>
+  <div><label>Sekonder gerilim (V)</label><input id="t_v" type="number" value="400"></div>
+  <div><label>Kısa devre gerilimi uk (%)</label><input id="t_k" type="number" step="0.5" value="6"></div>
+  <div><label>Mevcut yük (kVA, isteğe bağlı)</label><input id="t_l" type="number" placeholder="örn. 420"></div>
+ </div><div id="t_out"></div></div>
+</section>
+
+<div class="cta"><div><b style="font-size:17px">Pano Toplama, EPLAN Şema Çizimi veya PLC Yazılımı mı Lazım?</b><div class="sub">Adana &amp; Konya Ereğli yerinde servis, tüm Türkiye’ye uzaktan proje &amp; 3D özel parça desteği.</div></div><a href="https://instagram.com/yanpinartech42" target="_blank" rel="noopener">Proje / Fiyat İste</a></div>
+<p class="note">AC-6b Kompanzasyon Kontaktörü Serisi katalog verileri ve TS EN 61439 / TS HD 60364 esas alınarak hazırlanmış saha referans değerleridir. Montaj ve devreye alma öncesi proje sorumlusu onayı ile üretici katalog teyidi gereklidir.</p>
+</div>
+
+<script>
+const $=id=>document.getElementById(id),v=id=>$(id).value;
+const f=(n,d=1)=>Number(n).toLocaleString('tr-TR',{maximumFractionDigits:d});
+const pk=(a,x)=>a.find(y=>y>=x)??a[a.length-1];
+const tblWrap=html=>'<div class="tbl-wrap">'+html+'</div>';
+const CAB=[[1.5,18,'M4','0.8 Nm'],[2.5,25,'M4','1.2 Nm'],[4,34,'M5','1.8 Nm'],[6,43,'M5','2.5 Nm'],[10,60,'M6','4.0 Nm'],[16,80,'M8','6.0 Nm'],[25,105,'M8','10 Nm'],[35,130,'M8','14 Nm'],[50,160,'M10','20 Nm'],[70,200,'M10','25 Nm'],[95,245,'M12','35 Nm'],[120,285,'M12','45 Nm'],[150,330,'M12','55 Nm'],[185,380,'M16','70 Nm'],[240,450,'M16','85 Nm'],[300,520,'M16','100 Nm']];
+const FUSE=[6,10,16,20,25,32,40,50,63,80,100,125,160,200,250,315,400,500,630,800,1000,1250,1600];
+const MCCB=[16,20,25,32,40,50,63,80,100,125,160,200,250,315,400,500,630,800,1000,1250,1600,2000];
+const CONT=[9,12,16,18,25,32,40,50,65,80,95,115,150,185,225,265,330,400];
+
+const CAP_CONT_LIST=[
+ ['GA2301','AC-6b 2.5kvar',2.5,1.4,3.6,'44,8x72,2x71',45],
+ ['GA2302','AC-6b 5.0kvar',5.0,2.8,7.2,'44,8x72,2x71',45],
+ ['GA2303','AC-6b 7.5kvar',7.5,4.0,11.0,'44,8x72,2x71',45],
+ ['GA2304','AC-6b 10kvar',10.0,5.0,14.0,'45x101x108',45],
+ ['GA2305','AC-6b 12.5kvar',12.5,6.7,18.0,'45x101x108',45],
+ ['GA2306','AC-6b 15kvar',15.0,8.5,22.0,'45x101x108',45],
+ ['GA2307','AC-6b 20kvar',20.0,11.0,29.0,'45x101x108',45],
+ ['GA2308','AC-6b 25kvar',25.0,14.0,36.0,'45x130x125',45],
+ ['GA2309','AC-6b 30kvar',30.0,20.0,44.0,'45x130x125',45],
+ ['GA2310','AC-6b 40kvar',40.0,25.0,58.0,'55x122x155',55],
+ ['GA2311','AC-6b 50kvar',50.0,29.0,72.0,'55x122x155',55],
+ ['GA2312','AC-6b 60kvar',60.0,32.0,87.0,'130x138x145',130],
+ ['GA2313','AC-6b 70kvar',70.0,35.0,101.0,'130x138x145',130],
+ ['GA2314','AC-6b 75kvar',75.0,38.0,108.0,'130x138x145',130]
+];
+
+const CT=[50,75,100,150,200,250,300,400,500,600,800,1000,1250,1600,2000,2500];
+const BAR=[[20,3,225,'M6 / 10 Nm'],[25,5,340,'M8 / 20 Nm'],[30,5,400,'M8 / 20 Nm'],[40,5,540,'M10 / 35 Nm'],[50,5,665,'M10 / 35 Nm'],[60,5,790,'M12 / 55 Nm'],[80,5,1010,'M12 / 55 Nm'],[100,5,1250,'M12 / 55 Nm']];
+const PAN=[[800,600,250],[1000,800,300],[1200,800,400],[1600,800,500],[2000,800,600],[2000,1000,600],[2000,1200,800],[2000,1600,800]];
+const S3=Math.sqrt(3);
+
+const JSPDF_URLS=[
+ 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',
+ 'https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js',
+ 'https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js'
+];
+let jspdfPromise=null;
+function getJsPdfCtor(){
+ if(window.jspdf&&window.jspdf.jsPDF)return window.jspdf.jsPDF;
+ if(window.jsPDF)return window.jsPDF;
+ return null;
+}
+function loadScriptSrc(src,timeoutMs=7000){
+ return new Promise((resolve,reject)=>{
+  const s=document.createElement('script');
+  s.src=src;
+  s.async=true;
+  let done=false;
+  const timer=setTimeout(()=>{
+   if(done)return;
+   done=true;
+   s.remove();
+   reject(new Error('Zaman aşımı: '+src));
+  },timeoutMs);
+  s.onload=()=>{
+   if(done)return;
+   done=true;
+   clearTimeout(timer);
+   if(getJsPdfCtor())resolve(getJsPdfCtor());
+   else reject(new Error('jsPDF nesnesi oluşmadı: '+src));
+  };
+  s.onerror=()=>{
+   if(done)return;
+   done=true;
+   clearTimeout(timer);
+   s.remove();
+   reject(new Error('Yüklenemedi: '+src));
+  };
+  document.head.appendChild(s);
+ });
+}
+function ensureJsPdf(onStatus){
+ const existing=getJsPdfCtor();
+ if(existing)return Promise.resolve(existing);
+ if(jspdfPromise)return jspdfPromise;
+ jspdfPromise=(async()=>{
+  for(let i=0;i<JSPDF_URLS.length;i++){
+   if(onStatus)onStatus(`PDF motoru yükleniyor (kaynak ${i+1}/${JSPDF_URLS.length})...`);
+   try{
+    const ctor=await loadScriptSrc(JSPDF_URLS[i]);
+    if(ctor)return ctor;
+   }catch(_err){}
+  }
+  jspdfPromise=null;
+  throw new Error('İnternet bağlantısı veya tarayıcı engelleyicisi nedeniyle PDF motoru yüklenemedi.');
+ })();
+ return jspdfPromise;
+}
+
+function pickCapCont(kvar,I,V){
+ const scale=Math.pow(400/(V||400),2);
+ const m=CAP_CONT_LIST.find(x=>x[2]*scale>=kvar*0.99 && x[4]>=I*0.98)||CAP_CONT_LIST[CAP_CONT_LIST.length-1];
+ return{sku:m[0],name:m[1],kvar:m[2],amp:m[4],dim:m[5],w:m[6]};
+}
+
+function cab(I,fac=1){
+ let n=1;while(I/n>520*fac)n++;
+ const c=CAB.find(c=>c[1]*fac>=I/n)||CAB[CAB.length-1];
+ return{n,s:c[0],lug:c[2],tq:c[3],t:(n>1?n+'× ':'')+c[0]+' mm²'}
+}
+const kpi=a=>'<div class="kpi">'+a.map(x=>`<div><small>${x[0]}</small><b>${x[1]}</b></div>`).join('')+'</div>';
+const row=a=>a.map(x=>`<div class="row"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');
+let BOM='',TAGS='',LAST=null;
+
+function buildSteps(Q,mode){
+ const std=[2.5,5,7.5,10,12.5,15,20,25,30,40,50,60,70,75];
+ if(mode==='eq'){
+  const base=std.find(s=>Math.ceil(Q/s)<=12)||75;
+  const n=Math.max(1,Math.ceil(Q/base));
+  return Array(n).fill(base);
+ }
+ let u=2.5;
+ if(Q>15)u=5;
+ if(Q>60)u=10;
+ if(Q>120)u=12.5;
+ if(Q>220)u=25;
+ if(Q>450)u=50;
+ const steps=[u];
+ let sum=u;
+ if(sum<Q){steps.push(u*2);sum+=u*2;}
+ while(sum<Q && steps.length<12){
+  const big=Math.min(u*4,75);
+  const rem=Q-sum;
+  const pick=rem<=u?u:(rem<=u*2?u*2:big);
+  steps.push(pick);
+  sum+=pick;
+ }
+ return steps;
+}
+
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const TRM={'ş':'s','Ş':'S','ğ':'g','Ğ':'G','ı':'i','İ':'I','ö':'o','Ö':'O','ü':'u','Ü':'U','ç':'c','Ç':'C','φ':'fi','≥':'>=','≤':'<=','’':"'",'–':'-','—':'-','×':'x','°':' deg','Ø':'D'};
+const tr=t=>String(t).replace(/[şŞğĞıİöÖüÜçÇφ≥≤’–—×°Ø]/g,c=>TRM[c]||c);
+
+function gSVG(){
+ let s='';
+ const c=k=>({a:'#fbbf24',b:'#38bdf8',m:'var(--mut)',l1:'#ef4444',l2:'#eab308',l3:'#94a3b8',n:'#3b82f6',pe:'#22c55e',r:'#f87171',duct:'#475569',din:'#64748b',cu:'#d97706'})[k]||'var(--svg)';
+ const fcol=k=>({duct:'rgba(71,85,105,0.22)',din:'rgba(148,163,184,0.28)',cu:'rgba(217,119,6,0.28)',b:'rgba(56,189,248,0.12)',a:'rgba(251,191,36,0.12)',ok:'rgba(52,211,153,0.12)',r:'rgba(248,113,113,0.12)',panel:'rgba(148,163,184,0.05)'})[k]||'none';
+ const d=a=>a?` stroke-dasharray="${a.join(' ')}"`:'';
+ return{
+  o:()=>s,
+  L:(a,b,e,g,w=1.6,k,da)=>{s+=`<line x1="${a}" y1="${b}" x2="${e}" y2="${g}" stroke="${c(k)}" stroke-width="${w}"${d(da)}/>`},
+  R:(x,y,w,h,k,sw=1.6,da)=>{s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="${c(k)}" stroke-width="${sw}"${d(da)}/>`},
+  RF:(x,y,w,h,fk,sk,sw=1.4,da)=>{s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fcol(fk)}" stroke="${c(sk)}" stroke-width="${sw}"${d(da)}/>`},
+  C:(x,y,r,k,sw=1.6)=>{s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${c(k)}" stroke-width="${sw}"/>`},
+  CF:(x,y,r,fk,sk,sw=1.4)=>{s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${fcol(fk)}" stroke="${c(sk)}" stroke-width="${sw}"/>`},
+  T:(x,y,t,a='middle',z=10.5,k,rot,b=0)=>{s+=`<text x="${x}" y="${y}" font-size="${z}" font-weight="${b?'700':'400'}" text-anchor="${a}" fill="${c(k)}" font-family="system-ui,sans-serif"${rot?` transform="rotate(${rot} ${x} ${y})"`:''}>${esc(t)}</text>`}
+ }
+}
+function gPDF(d,s,ox,oy){
+ const c=k=>({a:[180,85,0],b:[0,75,165],m:[100,110,125],l1:[175,30,30],l2:[165,120,0],l3:[85,85,85],n:[0,85,190],pe:[0,135,60],r:[180,30,30],duct:[110,120,135],din:[120,130,145],cu:[185,95,10]})[k]||[15,23,42];
+ const fcol=k=>({duct:[232,236,242],din:[220,225,232],cu:[253,230,195],b:[224,242,254],a:[254,243,199],ok:[209,250,229],r:[254,226,226],panel:[246,248,251]})[k]||null;
+ const st=(k,w,da)=>{d.setDrawColor(...c(k));d.setLineWidth(Math.max(.12,w*s*.5));d.setLineDashPattern(da?da.map(x=>x*s):[],0)};
+ return{
+  L:(a,b,e,g,w=1.6,k,da)=>{st(k,w,da);d.line(ox+a*s,oy+b*s,ox+e*s,oy+g*s)},
+  R:(x,y,w,h,k,sw=1.6,da)=>{st(k,sw,da);d.rect(ox+x*s,oy+y*s,w*s,h*s)},
+  RF:(x,y,w,h,fk,sk,sw=1.4,da)=>{
+   const fc=fcol(fk);st(sk,sw,da);
+   if(fc){d.setFillColor(...fc);d.rect(ox+x*s,oy+y*s,w*s,h*s,'FD');}
+   else{d.rect(ox+x*s,oy+y*s,w*s,h*s);}
+  },
+  C:(x,y,r,k,sw=1.6)=>{st(k,sw);d.circle(ox+x*s,oy+y*s,r*s)},
+  CF:(x,y,r,fk,sk,sw=1.4)=>{
+   const fc=fcol(fk);st(sk,sw);
+   if(fc){d.setFillColor(...fc);d.circle(ox+x*s,oy+y*s,r*s,'FD');}
+   else{d.circle(ox+x*s,oy+y*s,r*s);}
+  },
+  T:(x,y,t,a='middle',z=10.5,k,rot,b=0)=>{
+   d.setTextColor(...c(k));d.setFont('helvetica',b?'bold':'normal');
+   d.setFontSize(Math.max(4.5,z*s*2.835));
+   d.text(tr(t),ox+x*s,oy+y*s,{align:a=='start'?'left':a=='end'?'right':'center',angle:rot?-rot:0});
+  }
+ }
+}
+
+function dSingleLine(g,A){
+ const{L,R,RF,T,C}=g,W=780,H=275;
+ T(20,24,'TESİS ANA DAĞITIM BARASI (3~ '+A.V+' V, 50 Hz, Icu ≥ '+A.icu+' kA) — AC-6B KONTAKTÖR','start',11,'b',0,1);
+ L(20,40,755,40,3.8,'');
+ L(135,40,135,88,2,'');C(135,66,8,'',1.6);T(150,69,'-T1 Akım Trafosu ('+A.cts+'/'+A.ctSec+' A, Cl.0.5)','start',9.5,'a',0,1);
+ L(135,88,135,122,2,'');T(135,137,'TESİS ANA YÜKÜ (P = '+f(A.P)+' kW)','middle',10,'',0,1);
+ L(380,40,380,74,2.2,'a');
+ RF(366,74,28,36,'a','a',1.8);L(380,74,388,107,2,'a');
+ T(402,87,'-Q0 Ana Şalter: '+A.mb+' A ('+(A.brkType==='mccb'?'TMŞ':'NH Yük Ayırıcı')+')','start',10,'a',0,1);
+ T(402,101,'Kablo: '+A.mc.t+' Cu | Kesme: '+A.icu+' kA','start',9,'m');
+ L(380,110,380,145,2.2,'a');
+ L(245,145,745,145,3.2,'cu');T(248,138,'KOMPANZASYON BARASI ('+(A.bar?A.bar[0]+'×'+A.bar[1]+' mm Cu':'2×100×5 mm Cu')+')','start',9,'cu',0,1);
+ L(280,145,280,185,1.4,'b');RF(225,185,110,50,'b','b',1.6);
+ T(280,205,'-A1 Reaktif Röle','middle',9.5,'b',0,1);T(280,220,A.relay+' Kademe','middle',9,'m');
+ L(143,66,225,66,1.2,'a',[4,3]);L(225,66,225,198,1.2,'a',[4,3]);T(184,60,'k - l (X1:1-2)','middle',8.5,'a');
+ const showN=Math.min(A.N,6);
+ for(let i=0;i<showN;i++){
+  const x=385+i*62,st=A.stepData[i];
+  L(x,145,x,165,1.5,'');R(x-6,165,12,18,'',1.4);T(x,177,'F'+(i+1),'middle',7.5);
+  L(x,183,x,198,1.5,'');R(x-7,198,14,16,'',1.4);T(x,209,'K'+(i+1),'middle',7.5);
+  L(x,214,x,228,1.5,'');
+  if(A.h){R(x-6,228,12,12,'r',1.3);L(x,240,x,248,1.5,'');}
+  const cy=A.h?248:228;
+  L(x-8,cy,x+8,cy,2,'');L(x-8,cy+5,x+8,cy+5,2,'');
+  T(x,cy+17,f(st.kvar)+'kvar','middle',8,'a',0,1);
+  T(x,cy+27,st.ct.name,'middle',7,'m');
+ }
+ if(A.N>6)T(748,205,'... +'+(A.N-6)+' kademe','end',9,'m');
+ return[W,H];
+}
+
+function dSLD(g,A){
+ const{L,R,RF,T,C}=g,N=A.N,pw=94,x1=195,xe=x1+(N-1)*pw+60,W=xe+45;
+ const ky=['l1','l2','l3','n','pe'],yb=[56,64,72,80,88],nm=['L1','L2','L3','N','PE'];
+ T(10,34,'Giriş Besleme: 3~ '+A.V+' V 50 Hz  |  Ana Kablo: '+A.mc.t+' Cu  |  Kontaktör: AC-6b Kontaktör','start',10,'',0,1);
+ ky.forEach((k,i)=>{L(12,yb[i],xe,yb[i],2.2,k);T(xe+8,yb[i]+3,nm[i],'start',9.5,k,0,1)});
+ RF(42,46,62,34,'a','',1.8);T(73,41,'-Q0 ('+A.mb+' A)','middle',9.5,'a',0,1);T(73,104,(A.brkType==='mccb'?'TMŞ 3P':'NH Yük Ay.')+' '+A.icu+'kA','middle',8.5);
+ C(128,56,6,'',1.6);T(128,43,'-T1 '+A.cts+'/'+A.ctSec+'A','middle',9,'a',0,1);
+ L(128,62,128,372,1.2,'a',[4,3]);L(128,372,155,372,1.2,'a',[4,3]);T(122,364,'X1:1-2 (k-l)','end',8.5,'a');
+ RF(155,350,xe-155,44,'b','b',1.8);T(165,386,'-A1 Reaktif Güç Kontrol Rölesi ('+A.relay+' Kademe)','start',9.5,'b',0,1);
+ const kk=['l1','l2','l3'];
+ for(let i=0;i<N;i++){
+  const cx=x1+i*pw,n=i+1,st=A.stepData[i],end=A.h?216:252;
+  [cx-9,cx,cx+9].forEach((x,j)=>{
+   const k=kk[j];
+   C(x,yb[j],2,k,3);L(x,yb[j],x,122,1.5,k);
+   R(x-3.5,122,7,20,k,1.4);L(x,142,x,174,1.5,k);
+   L(x,174,x+5,188,1.5,k);L(x,191,x,end,1.5,k);
+   if(A.h){R(x-3.5,216,7,18,k,1.4);L(x,234,x,252,1.5,k)}
+   L(x-5,252,x+5,252,2,k);L(x-5,257,x+5,257,2,k);
+  });
+  T(cx+14,130,'-F'+n,'start',8.5,'',0,1);T(cx+14,140,st.fz+'A gG','start',8.5,'a');
+  T(cx-14,158,'W'+n+':'+st.cb.s+'mm²','end',8,'m');
+  T(cx-14,177,'-K'+n,'end',8.5,'',0,1);T(cx-14,187,st.ct.name,'end',8,'a',0,1);
+  T(cx-14,196,st.ct.amp+'A ('+st.ct.sku+')','end',7,'m');
+  L(cx-9,181,cx+22,181,1,'m',[2,2]);R(cx+22,171,14,20,'',1.3);
+  if(A.h)T(cx+13,227,'-L'+n+' %7','start',8,'r');
+  R(cx-16,246,32,32,'m',1,[3,2]);
+  T(cx,290,'-C'+n,'middle',9,'',0,1);T(cx,302,f(st.kvar)+' kvar','middle',9.5,'a',0,1);T(cx,313,f(st.I)+' A','middle',8,'m');
+  L(cx+29,191,cx+29,350,1.1,'b',[4,3]);C(cx+29,350,2.5,'b',1.4);T(cx+29,364,'K'+n,'middle',8.5,'b');
+ }
+ return[W,406];
+}
+
+function dControl(g,A){
+ const{L,R,RF,T,C}=g,W=780,H=320;
+ T(15,28,'L1 (230V AC Kumanda Fazı)','start',9.5,'l1',0,1);L(15,36,760,36,2,'l1');
+ T(15,295,'N (Kumanda Nötr Barası -X2:N)','start',9.5,'n',0,1);L(15,284,760,284,2,'n');
+ L(70,36,70,65,1.5,'l1');R(63,65,14,24,'',1.5);T(82,78,'-F0 6A (C)','start',8.5,'a',0,1);
+ L(70,89,70,130,1.5,'l1');RF(35,130,115,75,'b','b',1.8);
+ T(92,152,'-A1 Reaktif Güç','middle',9.5,'b',0,1);T(92,166,'Kontrol Rölesi','middle',9.5,'b',0,1);
+ T(92,182,'L1-L2-L3-N + CT','middle',8,'m');
+ L(70,205,70,284,1.5,'n');
+ L(220,36,220,65,1.5,'l1');R(213,65,14,24,'',1.5);T(232,78,'-F0.1 6A','start',8.5);
+ L(220,89,220,115,1.5,'l1');
+ C(220,115,3,'a',1.5);L(220,115,208,136,1.6,'a');C(205,138,2.5,'a',1.5);C(235,138,2.5,'a',1.5);
+ T(244,126,'-S0 (0-Oto-Man)','start',8.5,'a',0,1);
+ L(205,140,205,165,1.4,'');T(198,156,'OTO','end',7.5,'m');
+ L(235,140,235,165,1.4,'');T(242,156,'MAN','start',7.5,'m');
+ L(205,165,390,165,1.5,'');
+ [260,355].forEach((x,idx)=>{
+  const lbl=idx===0?'1':String(A.N);
+  L(x,165,x,185,1.4,'');
+  if(A.h){R(x-7,185,14,16,'r',1.4);T(x+11,196,'-RT'+lbl+' (90°C)','start',7.5,'r');L(x,201,x,222,1.4,'');}
+  else{L(x,185,x,222,1.4,'');}
+  RF(x-12,222,24,20,'a','',1.6);T(x,235,'-K'+lbl,'middle',8.5,'a',0,1);
+  L(x,242,x,284,1.4,'n');
+  L(x+32,210,x+32,224,1.2,'');C(x+32,232,8,'ok',1.5);L(x+26,226,x+38,238,1.2,'ok');L(x+38,226,x+26,238,1.2,'ok');
+  T(x+32,250,'-H'+lbl,'middle',8,'ok');L(x+32,240,x+32,284,1.2,'n');L(x,210,x+32,210,1.2,'');
+ });
+ T(318,235,'... (K1..K'+A.N+')','middle',8.5,'m');
+ L(495,36,495,65,1.5,'l1');R(488,65,14,24,'',1.5);T(506,78,'-F0.2 6A','start',8.5);
+ L(495,89,495,125,1.5,'l1');
+ L(495,125,506,146,1.6,'a');C(495,125,2.5,'a',1.5);C(495,148,2.5,'a',1.5);
+ T(512,138,'-B1 Termostat (35°C)','start',8.5,'a',0,1);
+ L(495,148,495,212,1.5,'');
+ C(495,228,16,'b',1.6);T(495,232,'M1','middle',9.5,'b',0,1);T(516,226,'Pano Fanı','start',8.5);T(516,238,'≥'+A.fan+' m³/h','start',8,'m');
+ L(495,244,495,284,1.5,'n');
+ L(645,36,645,65,1.5,'l1');R(638,65,14,24,'',1.5);T(656,78,'-F0.3 10A','start',8.5);
+ L(645,89,645,112,1.5,'l1');
+ L(645,125,655,144,1.5,'');C(645,125,2.5,'',1.4);C(645,146,2.5,'',1.4);T(660,137,'-S1 Kapı Sw.','start',8);
+ L(645,112,645,125,1.4,'');L(645,146,645,215,1.4,'');
+ R(635,215,20,24,'',1.5);T(645,230,'E1','middle',8.5);T(660,228,'LED Aydınlatma','start',8);
+ L(645,239,645,284,1.4,'n');
+ L(725,112,725,215,1.4,'l1');L(645,112,725,112,1.4,'l1');
+ R(715,215,20,24,'',1.5);T(725,230,'XS1','middle',8);T(725,250,'230V Priz','middle',8,'m');
+ L(725,239,725,284,1.4,'n');
+ return[W,H];
+}
+
+function dFront(g,A){
+ const{L,R,RF,T,C,CF}=g,W=A.W,H=A.H,D=A.D,N=A.N,cw=A.cw,cols=A.cols;
+ const fs=Math.max(13,(W+300)/52),sw=fs/10;
+ const rowsCount=Math.ceil(N/cols);
+
+ RF(0,0,W,H,'panel','',sw*1.3);
+ RF(0,H,W,65,'duct','',sw*1.2);T(W/2,H+40,'BAZA (100 mm) & KABLO GİRİŞ FLANŞI','middle',fs*0.58,'m',0,1);
+ R(24,24,W-48,H-48,'m',sw*0.8,[fs/2,fs/3]);
+ [[34,34],[W-34,34],[34,H-34],[W-34,H-34]].forEach(p=>C(p[0],p[1],8,'m',sw*0.8));
+
+ RF(36,34,W-72,26,'duct','duct',sw*0.7);T(W/2,51,'ÜST YATAY KABLO KANALI (40×60 mm)','middle',fs*0.48,'m');
+
+ const q0w=Math.min(165,W*0.24);
+ RF(46,72,q0w,135,'a','a',sw);
+ RF(46+q0w*0.35,112,q0w*0.3,42,'','a',sw*0.9);
+ T(46+q0w/2,98,'-Q0 ANA ŞALTER','middle',fs*0.62,'a',0,1);
+ T(46+q0w/2,175,A.mb+' A ('+A.icu+'kA)','middle',fs*0.6,'',0,1);
+ T(46+q0w/2,195,(A.brkType==='mccb'?'TMŞ 3P':'NH Yük Ay.'),'middle',fs*0.5,'m');
+
+ const dinX=46+q0w+25,dinW=W-dinX-175;
+ if(dinW>110){
+  RF(dinX,115,dinW,24,'din','din',sw*0.6);
+  const mcbCount=4,mw=Math.min(26,(dinW-20)/6);
+  for(let m=0;m<mcbCount;m++){
+   const mx=dinX+12+m*(mw+3);
+   RF(mx,88,mw,74,'b','b',sw*0.8);
+   T(mx+mw/2,128,'F0'+(m?'.'+m:''),'middle',fs*0.44,'b',0,1);
+  }
+  const tx=dinX+12+mcbCount*(mw+3)+10;
+  if(tx+45<dinX+dinW){
+   RF(tx,96,dinW-(tx-dinX)-8,58,'','m',sw*0.8);
+   T(tx+(dinW-(tx-dinX)-8)/2,129,'-X1 Klemens','middle',fs*0.46,'',0,1);
+  }
+  T(dinX+dinW/2,182,'KUMANDA & KLEMENS GRUBU (DIN RAY)','middle',fs*0.48,'b');
+ }
+
+ RF(W-160,72,114,135,'ok','ok',sw);
+ T(W-103,115,'-B1 Termostat','middle',fs*0.54,'ok',0,1);
+ T(W-103,140,'35°C + -M1 Fan','middle',fs*0.5,'');
+ T(W-103,165,'E1 LED + XS1','middle',fs*0.48,'m');
+
+ RF(36,218,W-72,22,'duct','duct',sw*0.7);
+ RF(46,248,W-92,38,'cu','cu',sw*1.1);
+ L(52,258,W-52,258,sw*1.2,'l1');
+ L(52,267,W-52,267,sw*1.2,'l2');
+ L(52,276,W-52,276,sw*1.2,'l3');
+ T(W/2,269,'ANA BAKIR BARA SİSTEMİ L1-L2-L3 ('+(A.bar?A.bar[0]+'×'+A.bar[1]+' mm Cu':'2×100×5 mm Cu')+')','middle',fs*0.52,'',0,1);
+
+ const availH=H-320;
+ const rowPitch=Math.min(315,Math.max(230,Math.floor(availH/Math.max(1,rowsCount))));
+
+ for(let r=0;r<rowsCount;r++){
+  const ry=305+r*rowPitch;
+  RF(38,ry+18,W-76,20,'din','din',sw*0.5);
+  RF(38,ry+138,W-76,22,'duct','duct',sw*0.6);
+ }
+
+ for(let i=0;i<N;i++){
+  const c=i%cols,r=Math.floor(i/cols);
+  const cx=48+c*cw+cw/2,ry=305+r*rowPitch;
+  const st=A.stepData[i];
+
+  RF(cx-18,ry,36,56,'','',sw*0.85);
+  T(cx,ry+24,'-F'+(i+1),'middle',fs*0.52,'',0,1);
+  T(cx,ry+42,st.fz+'A','middle',fs*0.46,'a');
+
+  RF(cx-26,ry+64,52,66,'b','b',sw*0.9);
+  T(cx,ry+88,'-K'+(i+1),'middle',fs*0.54,'b',0,1);
+  T(cx,ry+105,st.ct.name,'middle',fs*0.4,'a');
+  T(cx,ry+120,st.ct.amp+'A','middle',fs*0.4,'m');
+
+  if(A.h){
+   RF(cx-28,ry+168,56,28,'r','r',sw*0.8);
+   T(cx,ry+186,'-L'+(i+1)+' %7','middle',fs*0.46,'r',0,1);
+   CF(cx,ry+236,34,'a','',sw*0.95);
+   T(cx,ry+233,f(st.kvar),'middle',fs*0.62,'a',0,1);
+   T(cx,ry+251,'kvar','middle',fs*0.48,'m');
+  }else{
+   CF(cx,ry+215,42,'a','',sw*0.95);
+   T(cx,ry+212,f(st.kvar),'middle',fs*0.68,'a',0,1);
+   T(cx,ry+233,'kvar (-C'+(i+1)+')','middle',fs*0.46,'m');
+  }
+ }
+
+ T(W/2,-28,'A — İÇ MONTAJ PLAKASI & EKİPMAN YERLEŞİMİ (ÖLÇEKLİ)','middle',fs*0.78,'b',0,1);
+ L(0,H+95,W,H+95,sw,'b');L(0,H+80,0,H+110,sw,'b');L(W,H+80,W,H+110,sw,'b');
+ T(W/2,H+95+fs*1.1,'Pano Genişliği (G): '+W+' mm','middle',fs*0.75,'b',0,1);
+ L(-48,0,-48,H,sw,'b');L(-62,0,-34,0,sw,'b');L(-62,H,-34,H,sw,'b');
+ T(-48-fs*0.4,H/2,'Pano Yüksekliği (Y): '+H+' mm','middle',fs*0.75,'b',-90,1);
+
+ const kx=W+110,kw=Math.round(W*0.62);
+ RF(kx,0,kw,H,'panel','',sw*1.2);
+ RF(kx,H,kw,65,'duct','',sw*1.1);
+ [140,H/2,H-140].forEach(my=>RF(kx-8,my-18,8,36,'m','',sw*0.8));
+ RF(kx+kw-18,H/2-35,10,70,'a','a',sw*0.9);
+ T(kx+kw/2,-28,'B — ÖN KAPAK KESİM PLANI','middle',fs*0.78,'a',0,1);
+
+ const rw=Math.min(175,kw*0.44);
+ RF(kx+kw/2-rw/2,85,rw,rw,'b','b',sw*1.1);
+ R(kx+kw/2-rw/2+10,95,rw-20,rw-20,'b',sw*0.6,[fs/3,fs/3]);
+ T(kx+kw/2,85+rw*0.46,'-A1 REAKTİF RÖLE','middle',fs*0.58,'b',0,1);
+ T(kx+kw/2,85+rw*0.64,'Kesim: 138×138 mm','middle',fs*0.48,'m');
+
+ const by=85+rw+85;
+ CF(kx+kw*0.24,by,18,'a','a',sw);T(kx+kw*0.24,by+36,'-S0 (Ø22.5)','middle',fs*0.48,'',0,1);
+ CF(kx+kw*0.50,by,18,'r','r',sw);T(kx+kw*0.50,by+36,'H-Arıza','middle',fs*0.48,'r',0,1);
+ CF(kx+kw*0.76,by,18,'ok','ok',sw);T(kx+kw*0.76,by+36,'H-Enerji','middle',fs*0.48,'ok',0,1);
+
+ const lcols=Math.min(4,N);
+ for(let i=0;i<N;i++){
+  const lc=i%lcols,lr=Math.floor(i/lcols);
+  const lx=kx+55+lc*((kw-110)/Math.max(1,lcols-1||1));
+  const ly=by+95+lr*68;
+  CF(lx,ly,13,'ok','ok',sw*0.9);
+  T(lx,ly+27,'H'+(i+1),'middle',fs*0.46,'');
+ }
+
+ const vw=Math.min(kw-80,230);
+ RF(kx+kw/2-vw/2,H-245,vw,175,'duct','m',sw*0.9);
+ for(let sl=0;sl<7;sl++){
+  const sy=H-225+sl*22;
+  L(kx+kw/2-vw/2+16,sy,kx+kw/2+vw/2-16,sy,sw*0.7,'m');
+ }
+ T(kx+kw/2,H-48,'Filtreli Panjur (250×250)','middle',fs*0.48,'m');
+ L(kx,H+95,kx+kw,H+95,sw,'a');T(kx+kw/2,H+95+fs*1.1,'Kapak G: '+kw+' mm','middle',fs*0.68,'a');
+
+ const sx=kx+kw+95,sd=Math.max(240,Math.round(D*0.58));
+ RF(sx,0,sd,H,'panel','',sw*1.2);
+ RF(sx,H,sd,65,'duct','',sw*1.1);
+ L(sx+22,20,sx+22,H-20,sw*1.4,'m');T(sx+32,H*0.48,'Montaj Plakası','start',fs*0.48,'m',-90);
+ L(sx+sd-14,10,sx+sd-14,H-10,sw*1.2,'a');
+ RF(sx+sd*0.25, -24, sd*0.5, 24, 'ok', 'ok', sw*0.9);
+ T(sx+sd/2,-32,'Egzoz Fanı (-M1)','middle',fs*0.48,'ok',0,1);
+ RF(sx+26,245,45,42,'cu','cu',sw);T(sx+78,270,'Bara','start',fs*0.46,'cu');
+ RF(sx+26,340,sd*0.55,150,'a','',sw*0.8);T(sx+26+sd*0.27,420,'Kondansatör','middle',fs*0.46,'a');
+ T(sx+sd/2,-58,'C — YAN KESİT','middle',fs*0.72,'b',0,1);
+ L(sx,H+95,sx+sd,H+95,sw,'b');L(sx,H+80,sx,H+110,sw,'b');L(sx+sd,H+80,sx+sd,H+110,sw,'b');
+ T(sx+sd/2,H+95+fs*1.1,'Derinlik (D): '+D+' mm','middle',fs*0.68,'b',0,1);
+
+ return[-55-fs*1.5,-78,sx+sd+fs*2.2,H+105+fs*2.2];
+}
+
+function sld(A){const g=gSVG(),b=dSLD(g,A);return `<svg viewBox="0 0 ${b[0]} ${b[1]}" xmlns="http://www.w3.org/2000/svg">${g.o()}</svg>`}
+function singleSvg(A){const g=gSVG(),b=dSingleLine(g,A);return `<svg viewBox="0 0 ${b[0]} ${b[1]}" xmlns="http://www.w3.org/2000/svg">${g.o()}</svg>`}
+function ctrlSvg(A){const g=gSVG(),b=dControl(g,A);return `<svg viewBox="0 0 ${b[0]} ${b[1]}" xmlns="http://www.w3.org/2000/svg">${g.o()}</svg>`}
+function front(A){const g=gSVG(),b=dFront(g,A);return `<svg viewBox="${b.join(' ')}" xmlns="http://www.w3.org/2000/svg">${g.o()}</svg>`}
+
+function komp(){
+ const P=+v('k_p'),c1=+v('k_c1'),c2=+v('k_c2'),V=+v('k_v'),h=$('k_h').checked,seq=v('k_seq'),brkType=v('k_brk'),icu=+v('k_icu'),ctSec=v('k_ctm'),wlen=Math.max(0.5,+v('k_wlen')||1.5),o=$('k_out');
+ if(!(P>0)||!(c1>0&&c1<1)||!(c2>0&&c2<=1)){o.innerHTML='<div class="warn">Lütfen geçerli güç ve cosφ değerleri girin.</div>';return}
+ if(c1>=c2){o.innerHTML='<div class="warn">Mevcut cosφ zaten hedef değere eşit veya yüksek; kompanzasyon gerekmiyor.</div>';return}
+
+ const Q=P*(Math.tan(Math.acos(c1))-Math.tan(Math.acos(c2)));
+ const steps=buildSteps(Q,seq);
+ const N=steps.length;
+ const Qt=steps.reduce((a,b)=>a+b,0);
+
+ const stepData=steps.map((kv,idx)=>{
+  const I=kv*1000/(S3*V);
+  const fz=pk(FUSE,I*1.65);
+  const ct=pickCapCont(kv,I,V);
+  const cb=cab(I*1.5);
+  const phaseLen=+(wlen*1.15).toFixed(2);
+  const totalLen=+(phaseLen*3).toFixed(2);
+  return{idx:idx+1,kvar:kv,I,fz,ct,cb,phaseLen,totalLen};
+ });
+
+ const It=Qt*1000/(S3*V);
+ const mb=pk(MCCB,It*1.4);
+ const mc=cab(It*1.4);
+ const Il=P*1000/(S3*V*c1);
+ const cts=pk(CT,Il*1.25);
+ const bar=BAR.find(b=>b[2]>=It*1.35)||BAR[BAR.length-1];
+ const relay=pk([6,8,12,14,18],N);
+
+ const maxStep=Math.max(...steps);
+ const cw=maxStep>=25?145:115;
+ let pn=PAN.find(p=>Math.ceil(N/Math.max(1,Math.floor((p[1]-90)/cw)))*295+330<=p[0])||PAN[PAN.length-1];
+ const W=pn[1],H=pn[0],D=Math.max(pn[2],Qt>150?600:Qt>60?400:300)+(h?200:0),cols=Math.max(1,Math.floor((W-90)/cw));
+
+ const loss=Qt*(h?6.2:0.55)+45;
+ const fan=Math.ceil(3.1*loss/12/10)*10;
+
+ const cabMeterBySection={};
+ stepData.forEach(s=>{
+  const key=s.cb.s+' mm²';
+  cabMeterBySection[key]=(cabMeterBySection[key]||0)+s.totalLen;
+ });
+ const mainCabMeter=+(2.5*mc.n*3).toFixed(1);
+ const ctrlWireMeter=+(N*2.2 + 28).toFixed(1);
+ const ductLengthM=+(((W/1000)*(2+Math.ceil(N/cols)) + (H/1000)*2)*1.15).toFixed(1);
+ const dinRailM=+(((W-100)/1000)*(1+Math.ceil(N/cols))*1.1).toFixed(1);
+ const barLenM=+(((W-90)/1000)*4*1.1).toFixed(1);
+ const barWeightKg=+(barLenM*(bar[0]*bar[1]*0.0089)).toFixed(1);
+ const totalLugs=N*3 + mc.n*3;
+ const ferrulesCount=N*4 + 24;
+
+ const grp={};
+ stepData.forEach(s=>{
+  const k=s.kvar+'_'+s.ct.sku;
+  if(!grp[k])grp[k]={kvar:s.kvar,count:0,fz:s.fz,ct:s.ct,cb:s.cb,lenSum:0};
+  grp[k].count++;
+  grp[k].lenSum+=s.totalLen;
+ });
+
+ const rows=[
+  [brkType==='mccb'?'Ana Kompakt Şalter (TMŞ / MCCB)':'Ana NH Sigortalı Yük Ayırıcı',1+' ad',`${mb} A, 3P, Icu ≥ ${icu} kA (Termik ayar: ${Math.round(It*1.25)} A)`],
+  ['Ana Besleme Kablosu (Pano İçi NYAF / Cu)',mainCabMeter+' m',`${mc.t} Cu (${mc.n}×3 faz ≈ ${mainCabMeter} m) — Pabuç: ${mc.lug}, Tork: ${mc.tq}`],
+  ['Ana Bakır Bara (L1-L2-L3 + N)',barLenM+' m (~'+barWeightKg+' kg)',`${bar[0]}×${bar[1]} mm Elektrolitik Cu (${bar[2]} A, ${bar[3]})`],
+  ['Reaktif Güç Kontrol Rölesi (-A1)',1+' ad',`${relay} Kademeli, 144×144 mm, ${ctSec}A girişli, Haberleşmeli`],
+  ['Akım Trafosu (-T1)',1+' ad',`${cts}/${ctSec} A, 10 VA, Sınıf 0.5 / 1 (Baraya uygun)`],
+  ['Kumanda Otomat Sigortaları (-F0..F0.3)',4+' ad','3×6 A (C eğrisi) + 1×10 A (C eğrisi), 6 kA'],
+  ['Kumanda & Koruma Ekipmanları',1+' tk','0-Oto-Man Seçici (-S0), Termostat (-B1), Kapı Sw. (-S1), Priz, LED']
+ ];
+
+ Object.values(grp).forEach(g=>{
+  rows.push([`Güç Kondansatörü (${h?'440V / 480V Ağır Şart':'400V Standart'})`,g.count+' ad',`${f(g.kvar)} kvar, 3 Faz, Deşarj Dirençli`]);
+  rows.push([`AC-6b Kompanzasyon Kontaktörü (${g.ct.sku} / ${g.ct.name})`,g.count+' ad',`${g.ct.amp} A AC-6b (${g.ct.dim} mm, 230V Bobin)`]);
+  rows.push([`NH Bıçaklı / Silindirik Sigorta + Altlık (gG)`,(g.count*3)+' ad',`${g.fz} A (3 Kutuplu Takım)`]);
+  rows.push([`Kademe Güç Kablosu (${g.cb.s} mm² Cu)`,(+g.lenSum.toFixed(1))+' m',`${g.count} kademe × 3 faz (${g.cb.lug}, Tork: ${g.cb.tq})`]);
+  if(h)rows.push([`Harmonik Filtre Reaktörü (%7 - 189 Hz)`,g.count+' ad',`${f(g.kvar)} kvar, Termik Korumalı (NC Kontak)`]);
+ });
+
+ rows.push(['Kumanda & Bobin Kablosu (1.5 / 2.5 mm²)',ctrlWireMeter+' m','Röle, kontaktör bobin, sinyal ve CT kabloları']);
+ rows.push(['Delikli Kablo Kanalı (40×60 mm)',ductLengthM+' m','Yatay ve dikey kablo kanalları (%15 fire dahil)']);
+ rows.push(['DIN Montaj Rayı (35×7.5 mm)',dinRailM+' m','Şalt ve kumanda ekipman rayları (%10 pay dahil)']);
+ rows.push(['Kablo Pabucu & İzoleli Yüksük Seti',totalLugs+' pabuç / '+ferrulesCount+' yüksük','Güç pabucu: '+mc.lug+' / '+stepData[0].cb.lug+' + kumanda yüksükleri']);
+ rows.push(['Pano Soğutma Fanı + Filtreli Menfez',loss>180?2+' ad':1+' ad',`≥ ${fan} m³/h, 230V AC + Filtreli Panjur`]);
+ rows.push(['Dikili / Duvar Tipi Sac Pano',1+' ad',`${H}×${W}×${D} mm (YxGxD), IP54, RAL 7035, Galvaniz Montaj Plakalı`]);
+
+ const terminals=[
+  ['-X1:1','Akım Trafosu Girişi (k / S1)','-T1 (S1) → -A1 (k)','2.5 mm² H07V-K (Sarı-Kırmızı)'],
+  ['-X1:2','Akım Trafosu Dönüşü (l / S2)','-T1 (S2) → -A1 (l) + Toprak','2.5 mm² H07V-K (Mavi-Siyah)'],
+  ['-X1:3','Gerilim Referansı L1','-F0 Çıkışı → -A1 (L1)','1.5 mm² H07V-K (Kırmızı)'],
+  ['-X1:4','Gerilim Referansı L2','Bara L2 (2A Sig.) → -A1 (L2)','1.5 mm² H07V-K (Sarı)'],
+  ['-X1:5','Gerilim Referansı L3','Bara L3 (2A Sig.) → -A1 (L3)','1.5 mm² H07V-K (Gri/Siyah)'],
+  ['-X1:6','Nötr Referans Barası','Ana Nötr → -X2:N','2.5 mm² H07V-K (Mavi)'],
+  ['-X1:7..8','Harici Arıza / Yüksek Sıcaklık Rölesi','-A1 Alarm Kontağı → SCADA/PLC','1.5 mm² Blendajlı Kablo'],
+  ['-X1:9..10','RS485 Modbus Haberleşme (A+ / B-)','-A1 (A/B) → Enerji İzleme','2×0.75 mm² LiYCY']
+ ];
+
+ const tagList=['-Q0 (ANA ŞALTER)','-T1 ('+cts+'/'+ctSec+'A)','-A1 (REAKTİF RÖLE)','-F0','-F0.1','-F0.2','-F0.3','-S0 (OTO/MAN)','-B1 (TERMOSTAT)','-M1 (FAN)'];
+ stepData.forEach(s=>{
+  tagList.push(`-F${s.idx} (${s.fz}A)`,`-K${s.idx} (${s.ct.name} / ${s.ct.amp}A)`,`-C${s.idx} (${f(s.kvar)}kvar)`,`W${s.idx} (${s.cb.s}mm² / ${s.totalLen}m)`);
+  if(h)tagList.push(`-L${s.idx} (%7)`);
+ });
+
+ LAST={P,c1,c2,V,h,seq,brkType,icu,ctSec,wlen,Q,steps,stepData,N,Qt,It,mb,mc,Il,cts,bar,relay,W,H,D,cols,cw,rows,loss,fan,terminals,tagList,cabMeterBySection,mainCabMeter,ctrlWireMeter,ductLengthM,dinRailM,barLenM,barWeightKg,totalLugs,ferrulesCount};
+ const buildBomText=()=>{
+  let tot=0,lines=[];
+  rows.forEach((r,i)=>{
+   const qStr=String(r[1]);
+   const m=qStr.replace(',','.').match(/[0-9]+(\.[0-9]+)?/);
+   const qty=m?parseFloat(m[0]):0;
+   const inp=document.querySelector(`.p_in[data-idx="${i}"]`);
+   const u=inp?parseFloat(String(inp.value).replace(',','.'))||0:0;
+   const lt=qty*u;
+   if(u>0)tot+=lt;
+   const pPart=u>0?` | Birim: ${f(u,2)} TL | Tutar: ${f(lt,2)} TL`:'';
+   lines.push(`${i+1}. ${r[0]} | Miktar: ${r[1]} | ${r[2]}${pPart}`);
+  });
+  const foot=tot>0?`\nÖn Malzeme Keşif Toplamı (İşçilik Hariç): ${f(tot,2)} TL`:'';
+  return 'YANPINAR TECH – AC-6B KOMPANZASYON PROJESİ MALZEME & METRAJ LİSTESİ\n'+lines.join('\n')+foot;
+ };
+ BOM=buildBomText();
+ TAGS='YANPINAR TECH – ETİKET & MAKARON LİSTESİ\n'+tagList.join(' | ');
+
+ const seqText=steps.map(x=>f(x)).join(' + ')+' kvar';
+ const cabSummary=Object.entries(cabMeterBySection).map(([k,m])=>`${k}: ${m.toFixed(1)} m`).join(' | ');
+
+ const marginKvar=Qt-Q;
+ const minStep=Math.min(...steps);
+ const capStatus=(Qt>=Q)
+  ?`<div class="okbox"><b>Kondansatör Yeterlilik Kontrolü:</b> Kurulu güç (<b>${f(Qt)} kvar</b>), gerekli reaktif gücün (<b>${f(Q)} kvar</b>) üzerinde ve yeterli (+${f(marginKvar)} kvar pay). En küçük kademe <b>${f(minStep)} kvar</b>; düşük yükte aşırı kompanzasyon riskine karşı kademe sayısını sahadaki minimum yükle kıyaslayın.</div>`
+  :`<div class="warn"><b>Kondansatör Yetersiz:</b> Kurulu güç (${f(Qt)} kvar), gerekli gücün (${f(Q)} kvar) altında; endüktif reaktif ceza riski oluşabilir.</div>`;
+
+ const parseQty=str=>{
+  const m=String(str).replace(',','.').match(/[0-9]+(\.[0-9]+)?/);
+  return m?parseFloat(m[0]):0;
+ };
+
+ const prevPrices={};
+ document.querySelectorAll('.p_in').forEach(inp=>{
+  if(inp.dataset.idx!==undefined && inp.value!=='')prevPrices[inp.dataset.idx]=inp.value;
+ });
+
+ o.innerHTML=kpi([
+  ['Gerekli Reaktif Güç',f(Q)+' kvar'],
+  ['Kurulan Güç ('+N+' Kademe)',f(Qt)+' kvar'],
+  ['Ana Şalter (-Q0)',mb+' A ('+icu+' kA)'],
+  ['Bakır Bara Metrajı',barLenM+' m (~'+barWeightKg+' kg)'],
+  ['Pano Ölçüsü','H'+H+' × G'+W+' × D'+D]
+ ])
+ +capStatus
+ +`<div class="okbox"><b>Kademe Dizilimi (${seq==='asym'?'Asimetrik Hassas':'Eşit'}):</b> ${seqText} &nbsp;|&nbsp; <b>Kademe Kablo Metrajı:</b> ${cabSummary} &nbsp;|&nbsp; <b>Kanal / DIN Ray:</b> ${ductLengthM} m / ${dinRailM} m</div>`
+ +'<h3>1. Ana Şalt, Bara, Akım Trafosu &amp; Termal Seçimler</h3>'
+ +row([
+  ['Ana Şalter (-Q0)',`${mb} A, 3P, Icu ≥ ${icu} kA (${brkType==='mccb'?'Termik-Manyetik Kompakt Şalter':'NH Sigortalı Yük Ayırıcı'})`],
+  ['Ana Besleme Kablosu',`${mc.t} Cu (~${mainCabMeter} m) — Kablo Pabucu: <b>${mc.lug}</b> — Sıkma Torku: <b>${mc.tq}</b>`],
+  ['Bakır Bara Metrajı',`${bar[0]}×${bar[1]} mm Cu — Toplam <b>${barLenM} m</b> (~<b>${barWeightKg} kg</b>, ${bar[2]} A kapasite, Tork: <b>${bar[3]}</b>)`],
+  ['Akım Trafosu (-T1)',`${cts}/${ctSec} A, 10 VA, Sınıf 0.5/1 (Tesis ana giriş barasına takılır)`],
+  ['Reaktif Güç Kontrol Rölesi (-A1)',`${relay} Kademeli (En az ${N} aktif çıkış + alarm kontağı)`],
+  ['Pano İçi Isı Kaybı &amp; Soğutma',`Toplam kayıp ≈ ${f(loss)} W → Fan debisi ≥ <b>${fan} m³/h</b> (35°C termostat kontrollü)`]
+ ])
+ +'<h3>2. Kademe Bazlı AC-6b Kontaktör (AC-6b) &amp; Kablo Metraj Tablosu</h3>'
+ +tblWrap(`<table><tr><th>Kademe</th><th>Güç</th><th>Akım (In)</th><th>Sigorta (gG)</th><th>AC-6b Kontaktör</th><th>Kablo Kesiti &amp; Metraj</th><th>Pabuç &amp; Tork</th></tr>`
+ +stepData.map(s=>`<tr><td><b>K${s.idx}</b></td><td><span class="badge">${f(s.kvar)} kvar</span></td><td>${f(s.I)} A</td><td><b>${s.fz} A</b> (-F${s.idx})</td><td><b>${s.ct.name}</b> (${s.ct.sku} · ${s.ct.amp}A)</td><td><b>${s.cb.t}</b> (W${s.idx} · <b>${s.totalLen} m</b>)</td><td>${s.cb.lug} / ${s.cb.tq}</td></tr>`).join('')
+ +'</table>')
+ +'<h3>3. Tek Hat Şeması (Single Line Diagram)</h3><div class="sv">'+singleSvg(LAST)+'</div>'
+ +'<h3>4. Çok Hatlı Güç Şeması (Multi-Line Power Schematic)</h3><div class="sv">'+sld(LAST)+'</div>'
+ +'<h3>5. Kumanda &amp; Koruma Devresi Şeması (Control Schematic)</h3><div class="sv">'+ctrlSvg(LAST)+'</div>'
+ +'<h3>6. Profesyonel 3 Görünüşlü CAD Pano Yerleşimi &amp; Kapak Kesim Planı (mm)</h3><div class="sv">'+front(LAST)+'</div>'
+ +'<h3>7. Klemens Planı (-X1) &amp; Saha Bağlantı Tablosu</h3>'
+ +tblWrap(`<table><tr><th>Klemens</th><th>Fonksiyon</th><th>Bağlantı Yönü</th><th>Kablo Tipi / Kesit</th></tr>`
+ +terminals.map(t=>`<tr><td><b>${t[0]}</b></td><td>${t[1]}</td><td>${t[2]}</td><td>${t[3]}</td></tr>`).join('')+'</table>')
+ +'<h3>8. Komple Malzeme &amp; Metraj Listesi + Ön Keşif Fiyatı (İşçilik Hariç)</h3>'
+ +'<div class="note">Kendi bulduğunuz birim veya metre fiyatlarını girin (ör. kablo için 10 TL/m). İşçilik dahil değildir; saha ön keşfi içindir.</div>'
+ +tblWrap(`<table><tr><th>No</th><th>Malzeme / Sarf Tanımı</th><th>Miktar / Metraj</th><th>Teknik Özellik</th><th>Birim Fiyat (TL)</th><th>Satır Tutarı (TL)</th></tr>`
+ +rows.map((r,i)=>{
+  const qty=parseQty(r[1]);
+  const savedVal=prevPrices[i]??'';
+  const unit=parseFloat(String(savedVal).replace(',','.'))||0;
+  const lineTot=qty*unit;
+  return`<tr><td>${i+1}</td><td>${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td><td><input class="p_in" data-idx="${i}" data-qty="${qty}" type="number" step="0.01" min="0" placeholder="0" value="${savedVal}"></td><td class="p_sub" id="p_sub_${i}"><b>${lineTot>0?f(lineTot,2)+' TL':'—'}</b></td></tr>`;
+ }).join('')+'</table>')
+ +`<div class="tot_box"><div><div class="sub">Ön Malzeme Keşif Toplamı (İşçilik Hariç)</div><b id="grand_total">0,00 TL</b></div><div class="sub" id="price_note">Birim fiyat girdikçe otomatik toplanır</div></div>`
+ +'<div class="btn-grid"><button class="btn" id="cp">📋 Malzeme &amp; Metraj Listesini (BOM) Kopyala</button><button class="btn-sec" id="cp_tag">🏷️ Cihaz &amp; Kablo Etiket Listesini Kopyala</button></div>';
+
+ const recalcPrices=()=>{
+  let sum=0,filled=0;
+  document.querySelectorAll('.p_in').forEach(inp=>{
+   const qty=parseFloat(inp.dataset.qty)||0;
+   const u=parseFloat(String(inp.value).replace(',','.'))||0;
+   const idx=inp.dataset.idx;
+   const subEl=$('p_sub_'+idx);
+   if(u>0){
+    const lt=qty*u;
+    sum+=lt;filled++;
+    if(subEl)subEl.innerHTML='<b>'+f(lt,2)+' TL</b>';
+   }else{
+    if(subEl)subEl.innerHTML='<b>—</b>';
+   }
+  });
+  if($('grand_total'))$('grand_total').textContent=f(sum,2)+' TL';
+  if($('price_note'))$('price_note').textContent=filled>0?(filled+' kalemde fiyat girildi · İşçilik hariç ön keşif'):'Birim fiyat girdikçe otomatik toplanır';
+ };
+
+ document.querySelectorAll('.p_in').forEach(inp=>{
+  inp.addEventListener('input',e=>{e.stopPropagation();recalcPrices();});
+ });
+ recalcPrices();
+
+ const copyTxt=(btn,txt,okMsg)=>{
+  const ok=()=>{const old=btn.textContent;btn.textContent=okMsg;setTimeout(()=>btn.textContent=old,2000)};
+  try{navigator.clipboard.writeText(txt).then(ok,()=>fb())}catch(e){fb()}
+  function fb(){const t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){}t.remove()}
+ };
+ $('cp').onclick=()=>copyTxt($('cp'),buildBomText(),'BOM Kopyalandı ✓');
+ $('cp_tag').onclick=()=>copyTxt($('cp_tag'),TAGS,'Etiket Listesi Kopyalandı ✓');
+}
+
+let DL=null;try{if(typeof claude!=='undefined')claude.use('downloads').then(x=>DL=x,()=>{})}catch(e){}
+async function pdfKomp(){
+ const st=$('pd_st'),btn=$('pd_b'),A=LAST;
+ if(!A){st.textContent='Önce kompanzasyon değerlerini girin.';return}
+ btn.disabled=true;
+ try{
+  const JsPdfCtor=await ensureJsPdf(msg=>{st.textContent=msg;});
+  const d=new JsPdfCtor({orientation:'landscape',unit:'mm',format:'a3'});
+  const pj=v('pd_n')||'AG Kompanzasyon Panosu Projesi';
+  const cu=v('pd_c')||'Tesis Genel';
+  const pno=v('pd_no')||'YP-2026-KMP-01';
+  const dr=v('pd_d')||'Kemal Yanpınar';
+  const dt=new Date().toLocaleDateString('tr-TR');
+
+  const X=(t,x,y,o)=>d.text(tr(t),x,y,o);
+  const ln=(a,b,c,e,w=.25)=>{d.setDrawColor(0);d.setLineDashPattern([],0);d.setLineWidth(w);d.line(a,b,c,e)};
+  const fnt=(z,b)=>{d.setTextColor(0);d.setFont('helvetica',b?'bold':'normal');d.setFontSize(z)};
+
+  const frame=(n,tot,title,code)=>{
+   d.setDrawColor(0);d.setLineDashPattern([],0);d.setLineWidth(.55);d.rect(8,8,404,281);
+   d.setLineWidth(.25);d.rect(14,14,392,269);fnt(7);
+   for(let i=0;i<16;i++){const x=14+i*24.5;ln(x,8,x,14);X(String(i+1),x+12.25,12,{align:'center'})}
+   for(let j=0;j<8;j++){const y=14+j*33.6;ln(8,y,14,y);X('ABCDEFGH'[j],11,y+17,{align:'center'})}
+   d.setLineWidth(.4);d.rect(196,237,210,46);
+   ln(258,237,258,283);ln(258,248.5,406,248.5);ln(258,260,406,260);ln(258,271.5,406,271.5);
+   ln(312,271.5,312,283);ln(344,271.5,344,283);ln(374,271.5,374,283);
+   fnt(14,1);X('YANPINAR TECH',227,249,{align:'center'});
+   fnt(6.5);X('Elektrik, Pano & Saha Uygulamalari',227,255.5,{align:'center'});
+   X('Adana & Konya Eregli | @yanpinartech42',227,261,{align:'center'});
+   X('Proje No: '+pno,227,268,{align:'center'});
+   fnt(8);X('Proje: '+pj,261,245);X('Musteri / Tesis: '+cu,261,256.5);
+   fnt(8.5,1);X('Sayfa: '+title+' ('+code+')',261,268);
+   fnt(7.5);X('Cizen: '+dr,261,279);X('Tarih: '+dt,315,279);X('Rev: 00',347,279);X('Sayfa '+n+'/'+tot,377,279);
+   fnt(6);X('Standart: TS EN 61439-1/2 & TS HD 60364 | Kontaktor: AC-6b Kontaktör | Uygulama oncesi proje sorumlusu onayi gereklidir.',18,280);
+  };
+
+  frame(1,7,'Proje Kapagi & Icindekiler','=A1+P1/1');
+  d.setLineWidth(.6);d.rect(35,32,350,48);
+  fnt(20,1);X('ELEKTRIK PANO & KOMPANZASYON TEKNIK PAKETI',210,50,{align:'center'});
+  fnt(12);X(pj+' — '+cu,210,62,{align:'center'});
+  fnt(9);X('Dokuman Kodu: '+pno+'   |   Tarih: '+dt+'   |   Hazirlayan: '+dr,210,72,{align:'center'});
+
+  fnt(11,1);X('1. PROJE ICINDEKILER (SAYFA LISTESI)',35,96);ln(35,98,195,98,.4);
+  const toc=[
+   ['Sayfa 1','=A1+P1/1','Proje Kapagi, Teknik Karakteristikler ve Icinde Bulunanlar'],
+   ['Sayfa 2','=A1+P1/2','Tek Hat Semasi (Single Line Diagram - Ana Dagitim & Kompanzasyon)'],
+   ['Sayfa 3','=A1+P1/3','Cok Hatli Guc Semasi (L1-L2-L3 Bara, Sigorta, AC-6b Kontaktör, Kondansator)'],
+   ['Sayfa 4','=A1+P1/4','Kumanda & Koruma Devresi (Role, Secici Anahtar, Termostat, Fan, Aydinlatma)'],
+   ['Sayfa 5','=A1+P1/5','3 Gorunuslu CAD Pano Yerlesimi, Kapak Delik Plani & Yan Kesit (mm)'],
+   ['Sayfa 6','=A1+P1/6','Klemens Plani (-X1) ve Kablo / Bara / Kanal Metraj Listesi'],
+   ['Sayfa 7','=A1+P1/7','Komple Malzeme & Metraj Listesi (BOM), Sikma Torklari ve Etiket Listesi']
+  ];
+  toc.forEach((r,i)=>{const y=108+i*9;fnt(9.5,1);X(r[0],35,y);fnt(9);X(r[1],60,y);X(r[2],92,y);ln(35,y+2.5,205,y+2.5,.15)});
+
+  fnt(11,1);X('2. PANO TEKNIK KARAKTERISTIKLERI (TS EN 61439)',225,96);ln(225,98,385,98,.4);
+  const specs=[
+   ['Nominal Isletme Gerilimi (Ue):','3~ '+A.V+' V AC, 50 Hz (TN-S / TN-C-S)'],
+   ['Kumanda Devresi Gerilimi:','230 V AC, 50 Hz (Ayri koruma sigortali)'],
+   ['Kisa Devre Kesme Kapasitesi (Icu):',A.icu+' kA (Ana Salter: '+A.mb+' A)'],
+   ['Aktif Guc / Mevcut -> Hedef cos fi:',f(A.P)+' kW  |  '+A.c1+' -> '+A.c2],
+   ['Gerekli / Kurulan Reaktif Guc:',f(A.Q)+' kvar / '+f(A.Qt)+' kvar ('+A.N+' kademe)'],
+   ['Kademe Dizilimi:',A.steps.map(x=>f(x)).join(' + ')+' kvar'],
+   ['Kontaktor Serisi:',(A.h?'%7 Reaktorlu (189 Hz) - 440V/480V':'Standart - 400V')+' | AC-6b Kontaktör'],
+   ['Bakir Bara Metraji:',A.barLenM+' m (~'+A.barWeightKg+' kg)'],
+   ['Pano Boyutlari & Koruma Sinifi:',A.H+' x '+A.W+' x '+A.D+' mm (YxGxD), IP54, RAL 7035'],
+   ['Toplam Isi Kaybi & Havalandirma:',f(A.loss)+' W  |  Termostat kontrollu fan >= '+A.fan+' m3/h']
+  ];
+  specs.forEach((r,i)=>{const y=108+i*9;fnt(9,1);X(r[0],225,y);fnt(9);X(r[1],305,y);ln(225,y+2.5,385,y+2.5,.15)});
+
+  d.addPage();frame(2,7,'Tek Hat Semasi (Single Line Diagram)','=A1+P1/2');
+  const b1=dSingleLine(gSVG(),A),sc1=Math.min(370/b1[0],195/b1[1]);
+  dSingleLine(gPDF(d,sc1,25+(370-b1[0]*sc1)/2,28),A);
+
+  d.addPage();frame(3,7,'Cok Hatli Guc Semasi','=A1+P1/3');
+  const b2=dSLD(gSVG(),A),sc2=Math.min(380/b2[0],200/b2[1]);
+  dSLD(gPDF(d,sc2,20+(380-b2[0]*sc2)/2,24),A);
+
+  d.addPage();frame(4,7,'Kumanda & Yardimci Devre Semasi','=A1+P1/4');
+  const b3=dControl(gSVG(),A),sc3=Math.min(375/b3[0],195/b3[1]);
+  dControl(gPDF(d,sc3,22+(375-b3[0]*sc3)/2,26),A);
+  fnt(8.5,1);X('KUMANDA DEVRESI CALISMA NOTLARI:',20,235);
+  fnt(8);X('1) -S0 Secici Anahtar (0-OTO-MAN): OTO konumunda kademeler -A1 reaktif guc kontrol rolesi tarafindan surulur.',20,242);
+  X('2) -B1 Termostat pano ici sicaklik 35 C uzerine ciktiginda -M1 sogutma fanini otomatik devreye alir.',20,248);
+  X('3) Harmonik reaktorlu sistemlerde reaktor uzerindeki termik kontak (-RTn) acildiginda ilgili kademe kontaktoru devreden cikar.',20,254);
+
+  d.addPage();frame(5,7,'3 Gorunuslu CAD Pano Yerlesimi & Kapak Kesim Plani','=A1+P1/5');
+  const b4=dFront(gSVG(),A),sc4=Math.min(380/b4[2],200/b4[3]);
+  dFront(gPDF(d,sc4,18-b4[0]*sc4+(380-b4[2]*sc4)/2,24-b4[1]*sc4),A);
+
+  d.addPage();frame(6,7,'Klemens Plani (-X1) & Kablo Metraj Listesi','=A1+P1/6');
+  fnt(10,1);X('SAHA & KUMANDA KLEMENS PLANI (-X1)',20,26);
+  const kx=[20,55,145,255,335];
+  fnt(9,1);['Klemens','Fonksiyon / Sinyal','Baglanti Noktasi','Kablo Tipi / Kesit','Not'].forEach((t,i)=>X(t,kx[i],35));
+  ln(20,37,400,37,.4);
+  A.terminals.forEach((r,i)=>{
+   const y=45+i*9;fnt(8.5,1);X(r[0],kx[0],y);fnt(8.5);X(r[1],kx[1],y);X(r[2],kx[2],y);X(r[3],kx[3],y);X('Yuksuklu',kx[4],y);
+   ln(20,y+2.5,400,y+2.5,.15);
+  });
+  fnt(10,1);X('KADEME GUC KABLOLARI METRAJI & SIKMA TORKU TABLOSU',20,130);
+  const wx=[20,52,102,165,222,292,352];
+  fnt(9,1);['Kablo','Guzergah','Guc / Akim','AC-6b','Kesit (Cu)','Metraj','Tork'].forEach((t,i)=>X(t,wx[i],139));
+  ln(20,141,400,141,.4);
+  A.stepData.forEach((s,i)=>{
+   const y=148+i*7.5;if(y>228)return;
+   fnt(8.5,1);X('W'+s.idx,wx[0],y);fnt(8.5);X('-F'+s.idx+'->-K'+s.idx+'->-C'+s.idx,wx[1],y);
+   X(f(s.kvar)+'kvar ('+f(s.I)+'A)',wx[2],y);X(s.ct.name,wx[3],y);X(s.cb.t,wx[4],y);X(s.totalLen+' m',wx[5],y);X(s.cb.tq,wx[6],y);
+   ln(20,y+2,400,y+2,.15);
+  });
+
+  d.addPage();frame(7,7,'Komple Malzeme & Metraj Listesi (BOM)','=A1+P1/7');
+  const cx=[20,34,195,245];
+  fnt(9,1);['No','Malzeme / Sarf Tanimi','Miktar','Teknik Ozellik & Metraj Notu'].forEach((t,i)=>X(t,cx[i],28));
+  ln(20,30,400,30,.4);
+  A.rows.forEach((r,i)=>{
+   const y=36+i*6.5;if(y>195)return;
+   fnt(8);X(String(i+1),cx[0],y);X(r[0],cx[1],y);X(String(r[1]),cx[2],y);X(r[2],cx[3],y);
+   ln(20,y+2,400,y+2,.15);
+  });
+  fnt(9,1);X('ATOLYE CIHAZ & MAKARON ETIKET LISTESI (DYMO CIKTISI):',20,204);
+  fnt(7.5);
+  const tagStr=A.tagList.join('   |   ');
+  const splitTags=d.splitTextToSize(tr(tagStr),375);
+  splitTags.slice(0,4).forEach((line,idx)=>X(line,20,211+idx*5));
+
+  st.textContent='7 sayfalık A3 PDF hazırlanıyor...';
+  const FN=`YanpinarTech_Kompanzasyon_${Math.round(A.P)}kW_${A.N}Kademe.pdf`;
+  if(DL){
+   await DL.save({filename:FN,data:d.output('blob')});
+  }else{
+   d.save(FN);
+  }
+  st.textContent='7 Sayfalık AC-6b & Metrajlı A3 PDF İndirildi ✓';
+ }catch(e){
+  st.textContent='PDF hatası: '+e.message;
+ }finally{
+  btn.disabled=false;
+ }
+}
+$('pd_b').onclick=pdfKomp;
+
+function kablo(){
+ const P=+v('c_p'),ph=+v('c_f'),V=+v('c_v'),c=+v('c_c'),L=+v('c_l'),d=+v('c_d'),fac=+v('c_m'),o=$('c_out');
+ if(!(P>0&&V>0&&c>0&&c<=1)){o.innerHTML='<div class="warn">Geçerli değerler girin.</div>';return}
+ const I=ph==3?P*1000/(S3*V*c):P*1000/(V*c),k=ph==3?S3:2,sn=Math.sqrt(1-c*c);
+ const dr=s=>k*I*L*(0.0225/s*c+0.00008*sn)/V*100;
+ const byI=CAB.find(x=>x[1]*fac>=I*1.0)||CAB[CAB.length-1];
+ const fin=CAB.find(x=>x[1]*fac>=I&&dr(x[0])<=d)||CAB[CAB.length-1];
+ const bad=!(fin[1]*fac>=I&&dr(fin[0])<=d);
+ const totalCoreLen=+(L*ph*1.1).toFixed(1);
+ const prevCabPrice=$('c_pprice')?$('c_pprice').value:'';
+ const cabUnitPrice=parseFloat(String(prevCabPrice).replace(',','.'))||0;
+ const cabTotalCost=totalCoreLen*cabUnitPrice;
+ o.innerHTML=kpi([['Hat akımı',f(I)+' A'],['Önerilen kesit',fin[0]+' mm²'],['Gerilim düşümü','%'+f(dr(fin[0]),2)],['Tahmini kablo metrajı',totalCoreLen+' m']])
+ +row([['Akıma göre minimum kesit',byI[0]+' mm²'],['Kablo taşıma kapasitesi',f(fin[1]*fac)+' A'],['Koruma (şalter/sigorta)',pk(FUSE,I)+' A (≤ '+f(fin[1]*fac)+' A)'],['Pabuç & Tork',fin[2]+' / '+fin[3]],['Tahmini metre fiyatı (TL/m, işçilik hariç)','<input id="c_pprice" class="p_in" type="number" step="0.01" min="0" placeholder="ör. 10" value="'+prevCabPrice+'">'],['Tahmini kablo tutarı (işçilik hariç)',cabUnitPrice>0?'<b>'+f(cabTotalCost,2)+' TL</b>':'—']])
+ +(bad?'<div class="warn">Tek kablo yetmiyor; paralel kablo veya daha büyük kesit gerekir.</div>':'');
+ if($('c_pprice'))$('c_pprice').addEventListener('input',e=>{e.stopPropagation();kablo();});
+}
+
+function motor(){
+ const P=+v('m_p'),V=+v('m_v'),c=+v('m_c'),e=+v('m_e'),s=+v('m_s'),o=$('m_out');
+ if(!(P>0&&V>0&&c>0&&e>0)){o.innerHTML='<div class="warn">Geçerli değerler girin.</div>';return}
+ const I=P*1000/(S3*V*c*e),fz=[2,1.6,1.5,1.25][s],ks=[7,2.3,3,1.1][s],cb=cab(I*1.25);
+ const kont=s==1?`Ana/Üçgen ≥ ${pk(CONT,I*.58)} A, Yıldız ≥ ${pk(CONT,I*.33)} A`:s==3?'Sürücü çıkışında kontaktör gerekmez':`AC-3 ≥ ${pk(CONT,I*1.1)} A`;
+ o.innerHTML=kpi([['Nominal akım',f(I)+' A'],['Yol alma akımı ≈',f(I*ks)+' A'],['Kablo',cb.t]])
+ +row([['Termik röle / MPCB ayarı','≈ '+f(I)+' A'],['Kontaktör',kont],['Sigorta (gG)',pk(FUSE,I*fz)+' A'],['Besleme kablosu (Cu)',cb.t+' ('+cb.lug+' / '+cb.tq+')']]);
+}
+
+function trafo(){
+ const S=+v('t_s'),U=+v('t_u'),V=+v('t_v'),uk=+v('t_k'),Ld=+v('t_l')||0,o=$('t_out');
+ if(!(V>0&&uk>0)){o.innerHTML='<div class="warn">Geçerli değerler girin.</div>';return}
+ const I2=S*1000/(S3*V),I1=S*1000/(S3*U*1000),Isc=I2*100/uk;
+ const brk=pk(MCCB,I2),icu=pk([16,25,36,50,70,100,150],Isc/1000),og=pk([6.3,10,16,20,25,31.5,40,50,63,80,100,125,160,200],I1*1.6),c=cab(I2*1.25),bar=BAR.find(b=>b[2]>=I2*1.25);
+ o.innerHTML=kpi([['Sekonder akım',f(I2)+' A'],['OG akım',f(I1,1)+' A'],['Kısa devre Isc',f(Isc/1000,1)+' kA'],['TMŞ / ana şalter',brk+' A, '+icu+' kA']])
+ +row([['Sekonder şalter (TMŞ / ACB)',brk+' A, 3P/4P, Icu ≥ '+icu+' kA'],['Termik ayar Ir',f(I2*0.95,0)+' A (≈ 0.95 In)'],['OG trafo sigortası (HRC)',og+' A, '+U+' kV'],['Sekonder kablo',c.t+' / faz'+(c.n>1?' (paralel)':'')],['Sekonder bara',bar?bar[0]+'×'+bar[1]+' mm Cu':Math.ceil(I2*1.25/1250)+'×100×5 mm Cu'],['Kompanzasyon önerisi','Toplam ≈ '+f(S*.25,0)+'–'+f(S*.3,0)+' kvar (%25–30 S)'],['Sabit (boşta) kompanzasyon','≈ '+f(S*.03,0)+' kvar (%3 S)']]
+ .concat(Ld>0?[['Trafo yüklenmesi','%'+f(Ld/S*100,0)+' ('+f(Ld*1000/(S3*V))+' A)'+(Ld>S?' – AŞIRI YÜK':Ld/S<.4?' – düşük yüklü':'')]]:[]));
+}
+
+const PB=[['Siemens S7-1200 / 1500 / 300',27648],['Mitsubishi FX3U / FX5 (analog modül)',4000],['Schneider M221 / TM3',10000],['Omron CP1W-AD',6000],['WAGO 750-455 / Beckhoff EL30xx',32767],['Özel (kendi maksimumum)',0]];
+$('p_b').innerHTML=PB.map((b,i)=>`<option value="${i}">${b[0]}</option>`).join('');
+function plc(){
+ const lo=+v('p_lo'),hi=+v('p_hi'),ma=+v('p_ma'),raw=v('p_raw'),b=PB[+v('p_b')]||PB[0],mx=b[1]||+v('p_cm')||16383,o=$('p_out');
+ const m=raw!==''?4+(+raw)/mx*16:ma,val=lo+(m-4)/16*(hi-lo),pct=(m-4)/16*100,ir=Math.round((m-4)/16*mx);
+ const w=m<3.8?'<div class="warn">Akım 3,8 mA altında: kablo kopuk veya sensör arızalı olabilir.</div>':m>20.5?'<div class="warn">Akım 20,5 mA üstünde: sensör / kablo hatası olabilir.</div>':'';
+ o.innerHTML=kpi([['Fiziksel değer',f(val,2)+' birim (%'+f(pct)+')'],['Ham değer',f(ir,0)],['Akım',f(m,2)+' mA']])
+ +row([['Ölçek aralığı ('+b[0]+')','4 mA = 0, 20 mA = '+f(mx,0)],['Formül','Değer = '+lo+' + (Ham ÷ '+f(mx,0)+') × ('+hi+' − '+lo+')']])+w;
+}
+
+$('w_m').onchange=()=>['1','2','3'].forEach(i=>$('w_'+i).hidden=i!=v('w_m'));
+$('w_b').onclick=()=>{const m=v('w_m');let P,c=null,msg;
+ if(m=='1'){c=+v('w_c');P=S3*v('w_v')*v('w_i')*c/1000;msg=`P = √3·V·I·cosφ = ${f(P)} kW`}
+ else if(m=='2'){const e=+v('w_e'),r=+v('w_r'),hh=+v('w_h'),o=r/e*100;P=e/hh;c=Math.cos(Math.atan(r/e));msg=`P ≈ ${f(P)} kW, cosφ ≈ ${f(c,2)}. Endüktif oran %${f(o)}`}
+ else{P=v('w_k')*v('w_z')*v('w_y');msg=`P ≈ ${f(P)} kW`}
+ if(!(P>0)){$('w_o').textContent='Geçerli değerler girin.';return}
+ $('k_p').value=Math.round(P*10)/10;if(c>0.3&&c<1)$('k_c1').value=Math.round(c*100)/100;
+ $('w_o').textContent=msg+' → değerler yukarıya aktarıldı.';$('k_p').dispatchEvent(new Event('input',{bubbles:true}))};
+
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',()=>{komp();kablo();motor();trafo();plc()}));
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#nav button,section').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('s_'+b.dataset.t).classList.add('on')});
+trafo();kablo();motor();plc();komp();
+ensureJsPdf().catch(()=>{});
+</script>
+</body>
+</html>
+```[cite: 8]
+
+### Güncel Dosyayı Kaydetme ve Test Adımları
+
+<Steps>
+  <Step subtitle="Dosyayı Güncelle" title="Yeni kodu yanpinar_pano_asistani_v12.html içine kaydet">
+    Bilgisayarındaki `yanpinar_pano_asistani_v12.html` dosyasını bir metin düzenleyicide aç, içeriğini yukarıdaki kodla değiştirip `Ctrl+S` ile kaydet.
+    *Verification:* Dosya boyutu güncellenir ve tarayıcıda açıldığında başlıkta `PRO V12` görünür.
+  </Step>
+  <Step subtitle="Ücretsiz Hosting" title="Dosyayı HTTPS adresiyle yayına al">
+    Güncellediğin dosyayı ücretsiz bir statik hosting alanına (`index.html` olarak) yükleyip canlı `https://...` bağlantısını oluştur.
+    *Verification:* Bağlantı başka bir sekmede açıldığında sayfa `https://` üzerinden yüklenir.
+  </Step>
+  <Step subtitle="Mobil PDF Testi" title="Telefonda açıp A3 PDF butonunu dene">
+    Canlı bağlantıyı telefonda aç, değerleri değiştirip **7 Sayfalık Teknik Şema & Metraj PDF'ini İndir (A3)** butonuna bas.
+    *Verification:* Alt durum satırında yükleme adımları ilerler ve `.pdf` dosyası indirilmeye başlanır.
+  </Step>
+</Steps>
+
+<ElicitationsGroup message="Yayınlama ve test sonrası sıradaki adımı seç:">
+  <Elicitation label="GitHub Pages ile yayınla" query="Bu HTML dosyasını GitHub Pages üzerinden ücretsiz yayınlama adımlarını kısaca yaz."/>
+  <Elicitation label="Telefonda PDF inmiyor" query="Telefonda PDF butonu çalışıyor ama dosya indirilmiyor veya tarayıcı engelliyor, ne yapmalıyım?"/>
+  <Elicitation label="Reels altyazı ve açıklaması" query="@yanpinartech42 Reels videosu için kısa altyazı satırları ve açıklama metni yaz."/>
+</ElicitationsGroup>
