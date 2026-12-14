@@ -1023,27 +1023,3 @@ ensureJsPdf().catch(()=>{});
 </script>
 </body>
 </html>
-```[cite: 8]
-
-### Güncel Dosyayı Kaydetme ve Test Adımları
-
-<Steps>
-  <Step subtitle="Dosyayı Güncelle" title="Yeni kodu yanpinar_pano_asistani_v12.html içine kaydet">
-    Bilgisayarındaki `yanpinar_pano_asistani_v12.html` dosyasını bir metin düzenleyicide aç, içeriğini yukarıdaki kodla değiştirip `Ctrl+S` ile kaydet.
-    *Verification:* Dosya boyutu güncellenir ve tarayıcıda açıldığında başlıkta `PRO V12` görünür.
-  </Step>
-  <Step subtitle="Ücretsiz Hosting" title="Dosyayı HTTPS adresiyle yayına al">
-    Güncellediğin dosyayı ücretsiz bir statik hosting alanına (`index.html` olarak) yükleyip canlı `https://...` bağlantısını oluştur.
-    *Verification:* Bağlantı başka bir sekmede açıldığında sayfa `https://` üzerinden yüklenir.
-  </Step>
-  <Step subtitle="Mobil PDF Testi" title="Telefonda açıp A3 PDF butonunu dene">
-    Canlı bağlantıyı telefonda aç, değerleri değiştirip **7 Sayfalık Teknik Şema & Metraj PDF'ini İndir (A3)** butonuna bas.
-    *Verification:* Alt durum satırında yükleme adımları ilerler ve `.pdf` dosyası indirilmeye başlanır.
-  </Step>
-</Steps>
-
-<ElicitationsGroup message="Yayınlama ve test sonrası sıradaki adımı seç:">
-  <Elicitation label="GitHub Pages ile yayınla" query="Bu HTML dosyasını GitHub Pages üzerinden ücretsiz yayınlama adımlarını kısaca yaz."/>
-  <Elicitation label="Telefonda PDF inmiyor" query="Telefonda PDF butonu çalışıyor ama dosya indirilmiyor veya tarayıcı engelliyor, ne yapmalıyım?"/>
-  <Elicitation label="Reels altyazı ve açıklaması" query="@yanpinartech42 Reels videosu için kısa altyazı satırları ve açıklama metni yaz."/>
-</ElicitationsGroup>
